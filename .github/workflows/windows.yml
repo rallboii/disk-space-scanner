@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: source
+
 jobs:
   test:
     runs-on: windows-latest
@@ -43,5 +47,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Disk-Space-Scanner-Windows-x64
-          path: dist/Disk Space Scanner.exe
+          path: source/dist/DiskSpaceScanner.exe
           if-no-files-found: error

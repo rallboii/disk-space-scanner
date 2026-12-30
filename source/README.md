@@ -1,6 +1,13 @@
-# Development
+# Building Disk Space Scanner
 
-Start in the repository root. You can run the app and tests directly from a checkout with 64-bit Python 3.11 or later and Tk on Windows.
+To use the app, [download the standalone Windows executable](https://github.com/rallboii/disk-space-scanner/releases/latest/download/DiskSpaceScanner.exe). It includes Python.
+
+To develop the app, use Python 3.11 or later with Tk on Windows. Run the following in PowerShell from the repository root. Stay in the `source` directory for the rest of the commands on this page.
+
+```powershell
+cd source
+py -3 find_large_folders.py
+```
 
 ## Project layout
 
@@ -18,7 +25,7 @@ Start in the repository root. You can run the app and tests directly from a chec
 | `disk_space_scanner/assets/` | App icons and illustrations |
 | `tests/` | Scanner and desktop tests |
 | `packaging/windows.spec` | PyInstaller configuration |
-| `.github/workflows/windows.yml` | Windows tests and builds on GitHub |
+| [Windows workflow](../.github/workflows/windows.yml) | Automated tests and builds on GitHub |
 
 ## Run tests
 
@@ -38,7 +45,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m PyInstaller --noconfirm packaging/windows.spec
 ```
 
-The result is `dist/Disk Space Scanner.exe`. This build is unsigned. Keep generated files out of commits. To distribute a build, attach the executable to a GitHub release.
+The result is `dist/DiskSpaceScanner.exe`. This build is unsigned. For a new release, test the executable, copy it to the repository root, and attach the same file to the GitHub release. Keep its filename unchanged so the download link works.
 
 For an editable install without the build tools, use `python -m pip install -e .` inside a virtual environment. The installed `disk-space-scanner` command accepts the same arguments as `find_large_folders.py`.
 

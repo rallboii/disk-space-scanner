@@ -11,7 +11,7 @@ if not errorlevel 1 (
     start "" pythonw.exe "%CD%\find_large_folders.py"
     goto done
 )
-echo Use Disk Space Scanner.exe or install Python 3.11 or newer with Tk.
+echo Open DiskSpaceScanner.exe in the parent folder, or install Python 3.11 or newer with Tk.
 pause
 :done
 popd

@@ -17,7 +17,7 @@ exe = EXE(
     analysis.binaries,
     analysis.datas,
     [],
-    name="Disk Space Scanner",
+    name="DiskSpaceScanner",
     console=False,
     upx=False,
     icon=str(assets / "scanner.ico"),

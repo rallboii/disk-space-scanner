@@ -54,7 +54,7 @@ Select the gear or press **Ctrl+,**. Changes take effect immediately. Press **Ta
 
 ## Terminal use
 
-Run from the extracted source directory. Passing a path prints results as the scan progresses. A summary and any read errors go to standard error. Use Ctrl+C to stop.
+These optional commands use Python 3.11 or later. Run them in the `source` folder. Passing a path prints results as the scan progresses. A summary and any read errors go to standard error. Use Ctrl+C to stop.
 
 ```powershell
 py -3 find_large_folders.py C:\

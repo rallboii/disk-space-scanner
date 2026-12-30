@@ -10,9 +10,10 @@ venv/
 htmlcov/
 
 # Windows builds and archives
-/build/
-/dist/
+build/
+dist/
 *.exe
+!/DiskSpaceScanner.exe
 *.zip
 *.whl
 
