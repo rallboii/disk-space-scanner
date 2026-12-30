@@ -1,8 +1,8 @@
-# Building Disk Space Scanner
+# Run Disk Space Scanner from source
 
-To use the app, [download the standalone Windows executable](https://github.com/rallboii/disk-space-scanner/releases/latest/download/DiskSpaceScanner.exe). It includes Python.
+Just want to scan your drive? [Download the Windows app](https://github.com/rallboii/disk-space-scanner/releases/latest/download/DiskSpaceScanner.exe) and double-click it. Python is bundled with the app.
 
-To develop the app, use Python 3.11 or later with Tk on Windows. Run the following in PowerShell from the repository root. Stay in the `source` directory for the rest of the commands on this page.
+To work on the code, use Python 3.11 or later with Tk on Windows. Open PowerShell in the repository root and run these commands. Stay in the `source` folder for the remaining steps.
 
 ```powershell
 cd source

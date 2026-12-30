@@ -9,9 +9,13 @@
 5. Double-click a folder to open it in Explorer. Double-click a file to select it in Explorer. The app does not open the file. **Copy path** copies the full path, even if it is shortened on screen.
 6. **Export CSV** saves the current filtered list, including every page, in the chosen sort order. Wait for the scan to finish for complete results. The CSV includes exact byte counts and full paths.
 
-**Hide parent folders** keeps the list focused on the deepest matches. If both a 30 GB Videos folder and its 22 GB Trips subfolder exceed the limit, only Trips appears. Clear the checkbox to see both. Parent sizes include child sizes, so adding every row together can double-count data.
+### Why does a large folder sometimes disappear?
 
-The filter searches the current scan. Change the size or location and start another scan to search a different set of items. Very low limits on large drives can produce many results and use more memory.
+Say your Videos folder takes up 30 GB, including 22 GB in a subfolder called Trips. With a 10 GB limit, both qualify. **Hide parent folders** shows Trips so you can go straight to the files taking up space.
+
+Uncheck **Hide parent folders** to see both sizes without scanning again. The 30 GB already includes Trips, so adding the two rows would count those files twice.
+
+To change the size limit or scan a different location, select **Start scan** again. Very low limits on large drives can produce many results and use more memory.
 
 ## Quick access and filtering
 
