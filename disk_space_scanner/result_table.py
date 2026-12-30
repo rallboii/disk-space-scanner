@@ -6,70 +6,97 @@ import os
 from tkinter import font, ttk
 
 from disk_space_scanner.scanner import Match, format_size
-from disk_space_scanner.widgets import FAINT, INK, MUTED, WHITE, face, px
+from disk_space_scanner.widgets import face, px
 
 COLUMNS = {"Name": "#0", "Size": "Size", "Location": "Location"}
 
 
 class ResultTable(ttk.Treeview):
-    def __init__(self, parent, images, on_sort):
+    def __init__(self, parent, images, on_sort, large=False):
         super().__init__(parent, columns=("Size", "Location"), selectmode="browse", height=2)
         self.images = images
         self.visible: dict[str, Match] = {}
         self.widths = None
-        self._style()
+        self.c = self._root().palette
+        self._style(large)
+        self.tip = self.hint
         self.column("#0", width=px(230), minwidth=px(100))
         self.column("Size", width=px(145), minwidth=px(110), stretch=False)
         self.column("Location", width=px(470), minwidth=px(135))
-        self.tag_configure("stripe", background=FAINT)
+        self.tag_configure("stripe", background=self.c.stripe)
 
         for title, column in COLUMNS.items():
             self.heading(column, anchor="w", command=lambda c=title: on_sort(c))
         self.bind("<Configure>", self.fit_columns)
         self.bind("<ButtonRelease-1>", self.fit_columns)
 
-    def _style(self):
+    def _style(self, large):
+        c = self.c
         style = ttk.Style()
         style.theme_use("clam")
-        self.row_font = font.Font(font=face())
+        self.row_font = font.Font(font=face(17 if large else 14))
         style.configure(
             "Treeview",
-            rowheight=px(37),
+            rowheight=px(46 if large else 37),
             font=self.row_font,
-            foreground=INK,
-            background=WHITE,
-            fieldbackground=WHITE,
+            foreground=c.text,
+            background=c.panel,
+            fieldbackground=c.panel,
             borderwidth=0,
             relief="flat",
             indent=px(6),
         )
         style.layout("Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
         style.map(
-            "Treeview", background=[("selected", "#dceaff")], foreground=[("selected", "#10489e")]
+            "Treeview", background=[("selected", c.selected)], foreground=[("selected", c.text)]
         )
         style.configure(
             "Treeview.Heading",
             font=face(13, True),
-            foreground=MUTED,
-            background="#f0f4fa",
+            foreground=c.muted,
+            background=c.heading,
             borderwidth=0,
             relief="flat",
             padding=(px(12), px(9)),
         )
-        style.map("Treeview.Heading", background=[("active", "#e7edf7")])
+        style.map("Treeview.Heading", background=[("active", c.hover)])
         style.configure(
             "Vertical.TScrollbar",
             arrowsize=px(12),
-            troughcolor=WHITE,
-            background="#d7e0ef",
+            troughcolor=c.panel,
+            background=c.outline,
             borderwidth=0,
-            arrowcolor=MUTED,
+            arrowcolor=c.muted,
+            lightcolor=c.outline,
+            darkcolor=c.outline,
+            bordercolor=c.panel,
         )
+
+        style.map("Vertical.TScrollbar", background=[("active", c.muted)])
+        style.configure(
+            "Horizontal.TProgressbar",
+            background=c.accent,
+            troughcolor=c.panel,
+            borderwidth=0,
+            lightcolor=c.accent,
+            darkcolor=c.accent,
+        )
+
+    def hint(self, event):
+        if self.identify_region(event.x, event.y) == "heading":
+            return "Click to sort. Click again to reverse the order."
+        item = self.visible.get(self.identify_row(event.y))
+        if not item:
+            return ""
+        action = "open this folder" if item.is_folder else "select this file in Explorer"
+        return f"{item.path}\nDouble-click to {action}."
 
     def sort_indicator(self, order, descending):
         for title, column in COLUMNS.items():
             arrow = ("  ↓" if descending else "  ↑") if title == order else ""
-            self.heading(column, text=title + arrow)
+            self.heading(
+                column, text=("Containing folder" if title == "Location" else title) + arrow
+            )
 
     def selected(self):
         keys = self.selection()
@@ -100,7 +127,7 @@ class ResultTable(ttk.Treeview):
         self.fit_columns()
 
     def fit_columns(self, event=None):
-        widths = (self.column("#0", "width") - px(58), self.column("Location", "width") - px(24))
+        widths = (self.column("#0", "width") - px(58), self.column("Location", "width") - px(36))
         if event and widths == self.widths:
             return
         self.widths = widths

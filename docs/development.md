@@ -11,6 +11,8 @@ Start in the repository root. You can run the app and tests directly from a chec
 | `disk_space_scanner/cli.py` | Argument parsing and output |
 | `disk_space_scanner/scanner.py` | Directory traversal, progress, size totals and cancellation |
 | `disk_space_scanner/results.py` | Filtering, sorting and CSV export |
+| `disk_space_scanner/preferences.py` | Validates and saves local display and size preferences |
+| `disk_space_scanner/theme.py`, `quick_settings.py` | Color palettes, title bars and settings controls |
 | `disk_space_scanner/desktop.py` | Window, background worker and scan controls |
 | `disk_space_scanner/widgets.py`, `result_table.py` | Interface controls and paged results |
 | `disk_space_scanner/assets/` | App icons and illustrations |

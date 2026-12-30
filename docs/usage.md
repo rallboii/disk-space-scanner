@@ -2,16 +2,37 @@
 
 ## Find large items
 
-1. Select a drive with the arrow in **Scan location**, paste a folder path or choose **Browse**.
-2. Set **Larger than** in KB, MB, GB or TB. The default is 10 GB. Exact matches are excluded.
+1. Select a drive with the arrow in **Drive or folder**, paste a folder path or select **Choose folder**.
+2. Set **Find items larger than** in KB, MB, GB or TB. The default is 10 GB. Exact matches are excluded.
 3. Choose **Start scan**. Results appear as files are found and folders finish. **Stop scan** keeps partial results. A slow or offline drive can take time to respond to a stop request.
 4. Switch between **Folders** and **Files** without rescanning. Type a name or part of a path in the filter. Click a heading to sort.
 5. Double-click a folder to open it in Explorer. Double-click a file to select it in Explorer. The app does not open the file. **Copy path** copies the full path, even if it is shortened on screen.
 6. **Export CSV** saves the current filtered list, including every page, in the chosen sort order. Wait for the scan to finish for complete results. The CSV includes exact byte counts and full paths.
 
-**Deepest folders only** hides parent folders when a subfolder also qualifies. If both a 30 GB Videos folder and its 22 GB Trips subfolder exceed the limit, only Trips appears. Clear the checkbox to see both. Parent sizes include child sizes, so adding every row together can double-count data.
+**Hide parent folders** keeps the list focused on the deepest matches. If both a 30 GB Videos folder and its 22 GB Trips subfolder exceed the limit, only Trips appears. Clear the checkbox to see both. Parent sizes include child sizes, so adding every row together can double-count data.
 
 The filter searches the current scan. Change the size or location and start another scan to search a different set of items. Very low limits on large drives can produce many results and use more memory.
+
+## Quick access and filtering
+
+Select **Downloads**, **Desktop**, **Documents** or **Videos** to fill in the scan location. Check the size and select **Start scan** when ready. Changing the location or size leaves previous results visible until you start a new scan.
+
+Type a name or path before, during or after a scan. The filter stays active across scans until you clear it. Click the **×** at the end of the field to see all matches again. Hover over a result to see its complete path. Select a result to enable **Copy path** and **Open folder** or **Show in Explorer**.
+
+## Quick settings
+
+Select the gear or press **Ctrl+,**. Changes take effect immediately. Press **Tab** to move between controls and **Space** to change the selected option. Select **Done** or press **Esc** to close the panel.
+
+![Quick settings with dark mode active](quick-settings.png)
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Dark mode | On | Switches the app between dark and light colors. Windows controls its own file dialogs and menus. |
+| Larger result text | Off | Enlarges filenames, paths and sizes and adds space between rows. |
+| Remember size limit | Off | Reuses your chosen number and unit the next time you open the app. |
+| Hover tips | On | Explains controls and displays full result paths when you pause the pointer over them. |
+
+**Restore defaults** resets these preferences. Changes are saved for your Windows account in `%LOCALAPPDATA%\Disk Space Scanner\settings.json`. The app keeps scan paths, search terms and results out of that file.
 
 ## How to read the totals
 
@@ -28,7 +49,8 @@ The filter searches the current scan. Change the size or location and start anot
 | Ctrl+F | Focus the filter |
 | Ctrl+C | Copy the selected result path when the table has focus |
 | Enter | Scan from the location or size field, or show a selected result in Explorer |
-| Esc | Stop a running scan |
+| Ctrl+, | Open or close Quick settings |
+| Esc | Close settings, clear a focused filter or stop a running scan |
 
 ## Terminal use
 

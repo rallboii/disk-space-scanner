@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "disk-space-scanner"
-version = "2.0.0"
+version = "2.1.0"
 description = "Find the deepest large folders and individual files on Windows."
 readme = "README.md"
 requires-python = ">=3.11"

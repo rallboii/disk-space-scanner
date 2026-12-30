@@ -10,13 +10,17 @@ Find large files and the folders that take up the most space on a Windows PC. On
 
 **From source** — Download and extract the repository or clone it. With Python 3.11 or later and Tk installed, double-click `run_large_folder_scan.bat`. The app uses the Python standard library and runs with your existing Windows permissions.
 
-1. Choose a drive or folder and enter a size limit. The default is 10 GB.
+1. Select a drive, choose a folder or use **Quick access** to select Downloads, Desktop, Documents or Videos. The initial size limit is 10 GB.
 2. Select **Start scan**. The largest results appear first.
 3. Double-click a result to show it in Explorer, or use **Export CSV** to save the filtered list.
 
+### Quick settings
+
+Open the gear in the upper-right corner or press **Ctrl+,**. Dark mode and hover tips start on. You can switch to light mode, enlarge result text or remember your last size limit. Changing the appearance keeps the current scan and selection.
+
 ### Why show only the deepest folders?
 
-Imagine a 30 GB Videos folder with a 22 GB Trips folder inside it. With a 10 GB limit, **Deepest folders only** shows Trips. This keeps the same files from showing up in a long chain of parent folders. Clear the checkbox to see both totals without rescanning.
+Imagine a 30 GB Videos folder with a 22 GB Trips folder inside it. With a 10 GB limit, **Hide parent folders** shows Trips. This keeps the same files from showing up in a long chain of parent folders. Clear the checkbox to see both totals without rescanning.
 
 Scanning is read-only. The app skips inaccessible items, symbolic links and junctions below the selected root. The status bar shows how many items were skipped. Logical file sizes can differ from space used on disk.
 

@@ -20,12 +20,13 @@ class DesktopTests(unittest.TestCase):
 
         self.root = tk.Tk()
         self.root.withdraw()
-        self.app = Window(self.root)
-        self.root.update_idletasks()
-        self.addCleanup(self.app.close)
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.folder = Path(temp.name)
+        self.config_path = self.folder / "prefs.json"
+        self.app = Window(self.root, config_path=self.config_path)
+        self.root.update_idletasks()
+        self.addCleanup(self.app.close)
 
     def wait_for_scan(self):
         deadline = time.monotonic() + 5
@@ -91,3 +92,85 @@ class DesktopTests(unittest.TestCase):
         self.assertTrue(app.failure)
         self.assertTrue(app.source.enabled)
         self.assertTrue(app.action.enabled)
+
+    def test_theme_keeps_selection_filter_and_page(self):
+        from disk_space_scanner.preferences import Preferences
+
+        app = self.app
+        self.assertTrue(app.prefs.dark)
+        app.results.extend(Match(str(self.folder / f"item-{n}"), n, False) for n in range(215))
+        app.query.set("item")
+        app.apply_filter()
+        app.switch(False)
+        app.next.invoke()
+        app.tree.selection_set(app.tree.get_children()[0])
+        selected = app.tree.selected()
+        app.settings_btn.invoke()
+        app.change_setting("dark")
+        app.change_setting("large_results")
+        self.root.update_idletasks()
+        self.assertEqual(app.page, 1)
+        self.assertEqual(app.tree.selected(), selected)
+        self.assertEqual(app.query.get(), "item")
+        self.assertFalse(Preferences.load(self.config_path).dark)
+        self.assertTrue(Preferences.load(self.config_path).large_results)
+        app.settings_panel.reset.invoke()
+        self.assertEqual(Preferences.load(self.config_path), Preferences())
+        app.escape()
+        self.assertIsNone(app.settings_panel)
+
+    def test_theme_change_during_scan(self):
+        app = self.app
+        app.location.set(str(self.folder))
+        app.unit.set("KB")
+        app.amount.set("2")
+        (self.folder / "three.bin").write_bytes(bytes(3072))
+        app.start()
+        app.show_settings()
+        app.change_setting("dark")
+        self.assertFalse(app.source.enabled)
+        self.assertFalse(app.shortcuts[0].enabled)
+        self.wait_for_scan()
+        self.assertEqual(len(app.rows), 1)
+        self.assertTrue(app.shortcuts[0].enabled)
+
+    def test_quick_access_selects_without_scanning(self):
+        app = self.app
+        app.shortcuts[0].invoke()
+        self.assertEqual(app.location.get(), os.path.normpath(app.places[0][2]))
+        self.assertFalse(app.running)
+        self.assertIsNone(app.stats)
+
+    def test_filter_before_scan_and_clear(self):
+        app = self.app
+        (self.folder / "video.bin").write_bytes(bytes(2050))
+        (self.folder / "other.bin").write_bytes(bytes(3050))
+        app.location.set(str(self.folder))
+        app.unit.set("KB")
+        app.amount.set("1")
+        app.switch(False)
+        app.query.set("video")
+        app.start()
+        self.wait_for_scan()
+        self.assertEqual([item.name for item in app.rows], ["video.bin"])
+        app.search.clear()
+        self.assertEqual(app.query.get(), "")
+
+    def test_size_is_opt_in(self):
+        from disk_space_scanner.preferences import Preferences
+
+        app = self.app
+        app.amount.set("3.5")
+        app.unit.set("MB")
+        app.location.set(str(self.folder))
+        app.show_settings()
+        app.change_setting("remember_size")
+        app.close_settings()
+        app.start()
+        self.wait_for_scan()
+        saved = Preferences.load(self.config_path)
+        self.assertEqual((saved.amount, saved.unit), ("3.5", "MB"))
+        self.assertNotIn(self.folder.name, self.config_path.read_text())
+        app.show_settings()
+        app.change_setting("remember_size")
+        self.assertNotIn("amount", self.config_path.read_text())
