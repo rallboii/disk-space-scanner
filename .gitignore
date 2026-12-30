@@ -9,7 +9,7 @@ venv/
 .coverage
 htmlcov/
 
-# Windows builds and archives
+# Keep the Windows download in the top folder. Ignore local builds and archives.
 build/
 dist/
 *.exe
@@ -17,7 +17,7 @@ dist/
 *.zip
 *.whl
 
-# Local settings, logs, and reports with private file paths
+# Scan reports can contain personal file paths. Keep them on this PC.
 .env
 .env.*
 *.log
