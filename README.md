@@ -1,19 +1,23 @@
 # Disk Space Scanner
 
+See what’s filling up your drive. The biggest files and folders appear first, and a double-click takes you straight to them in File Explorer.
+
 ## [Download for Windows (.exe)](https://github.com/rallboii/disk-space-scanner/releases/latest/download/DiskSpaceScanner.exe)
 
-**Windows 64-bit · No installation · No Python required**
+**64-bit Windows · No installation or Python required**
 
-Double-click **DiskSpaceScanner.exe** to start. If you downloaded the whole ZIP, extract it and open the same file in the top folder.
+Double-click **DiskSpaceScanner.exe** to start. If you downloaded the ZIP, extract it first.
 
 ![Disk Space Scanner in dark mode with drive selection, folder shortcuts and a size limit](source/docs/preview.png)
 
-### Find what's taking up space
+### Try your first scan
 
-1. Choose a drive or folder. Use **Downloads** for a quick first scan.
-2. Set a size limit and click **Start scan**. Try **100 MB** to find large downloads.
-3. Switch between **Folders** and **Files**. Double-click any result to show it in File Explorer.
+1. Click **Downloads** to start with a familiar folder, or choose a whole drive.
+2. Set the size limit to **100 MB** and click **Start scan**.
+3. Switch between **Files** and **Folders** without scanning again. Type a name to narrow the results.
 
-Scanning is read-only. You decide what to do with the files you find.
+**Why are some folders hidden?** If `Videos\Trips` takes up 22 GB, those same 22 GB are already included in `Videos`. By default, the scanner shows `Trips` so you can go straight to it. Uncheck **Hide parent folders** to see both.
+
+Scanning won’t move, change or delete your files.
 
 [User guide](source/docs/usage.md) · [Releases](https://github.com/rallboii/disk-space-scanner/releases) · [Source and build instructions](source/README.md)
