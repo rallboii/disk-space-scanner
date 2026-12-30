@@ -1,0 +1,47 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run scanner and desktop tests
+        run: python -m unittest discover -s tests -v
+
+  build:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install build tools
+        run: python -m pip install ".[build]"
+      - name: Build Windows executable
+        run: python -m PyInstaller --noconfirm packaging/windows.spec
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Disk-Space-Scanner-Windows-x64
+          path: dist/Disk Space Scanner.exe
+          if-no-files-found: error

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "disk-space-scanner"
+version = "2.0.0"
+description = "Find the deepest large folders and individual files on Windows."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+disk-space-scanner = "disk_space_scanner.cli:main"
+
+[project.optional-dependencies]
+build = ["pyinstaller==6.13.0"]
+
+[tool.setuptools]
+packages = ["disk_space_scanner"]
+
+[tool.setuptools.package-data]
+disk_space_scanner = ["assets/*.png", "assets/*.ico"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM"]

@@ -1,0 +1,28 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Windows builds and archives
+/build/
+/dist/
+*.exe
+*.zip
+*.whl
+
+# Local settings, logs, and reports with private file paths
+.env
+.env.*
+*.log
+*.csv
+.vscode/
+.idea/
+Thumbs.db
+[Dd]esktop.ini
+.DS_Store
